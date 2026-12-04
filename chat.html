@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みんなで飾り付け！クリスマスツリー</title>
+  <link rel="stylesheet" href="./css/chat.css">
+</head>
+
+<body>
+  <header>
+    <h1>みんなでクリスマスツリー飾ろう！</h1>
+    <p class="subtitle">「手書き」か「シール」を選んで、ツリーの好きな場所をタップしてください</p>
+  </header>
+
+  <main>
+    <!-- クリスマスツリー表示＆タップエリア -->
+    <div class="tree-stage" id="treeStage">
+      <div class="tree-part tree-top"></div>
+      <div class="tree-part tree-mid"></div>
+      <div class="tree-part tree-bot"></div>
+      <div class="tree-trunk"></div>
+      <div class="tap-guide" id="tapGuide">絵を描いたら、ツリーの好きな場所をタップして飾ろう</div>
+    </div>
+
+    <!-- 操作パネル -->
+    <section class="studio-box">
+      <div class="mode-tabs">
+        <button type="button" class="tab-btn active" id="tabDraw">手書きモード</button>
+        <button type="button" class="tab-btn" id="tabSticker">シール貼るモード</button>
+      </div>
+
+      <!-- 手書きモードパネル -->
+      <div class="draw-panel" id="drawPanel">
+        <canvas id="drawCanvas" width="120" height="120"></canvas>
+        <div class="tools-panel">
+          <div class="panel-label">ペン色を選ぶ</div>
+          <div class="color-palette">
+            <button type="button" class="color-btn active" data-color="#ff3b30" style="background:#ff3b30;"></button>
+            <button type="button" class="color-btn" data-color="#ffd700" style="background:#ffd700;"></button>
+            <button type="button" class="color-btn" data-color="#ffffff" style="background:#ffffff;"></button>
+            <button type="button" class="color-btn" data-color="#4cd964" style="background:#4cd964;"></button>
+            <button type="button" class="color-btn" data-color="#5ac8fa" style="background:#5ac8fa;"></button>
+            <button type="button" class="color-btn" data-color="#ff9500" style="background:#ff9500;"></button>
+          </div>
+          <button type="button" class="btn-clear" id="clearCanvas">描き直す（クリア）</button>
+        </div>
+      </div>
+
+      <!-- シール貼るモードパネル -->
+      <div class="sticker-panel" id="stickerPanel">
+        <button type="button" class="sticker-btn selected" data-sticker="🌟">🌟</button>
+        <button type="button" class="sticker-btn" data-sticker="🔴">🔴</button>
+        <button type="button" class="sticker-btn" data-sticker="🔔">🔔</button>
+        <button type="button" class="sticker-btn" data-sticker="🎅">🎅</button>
+        <button type="button" class="sticker-btn" data-sticker="🦌">🦌</button>
+        <button type="button" class="sticker-btn" data-sticker="🎁">🎁</button>
+        <button type="button" class="sticker-btn" data-sticker="⛄">⛄</button>
+        <button type="button" class="sticker-btn" data-sticker="🕯️">🕯️</button>
+        <button type="button" class="sticker-btn" data-sticker="🧦">🧦</button>
+        <button type="button" class="sticker-btn" data-sticker="🍬">🍬</button>
+        <button type="button" class="sticker-btn" data-sticker="🎀">🎀</button>
+        <button type="button" class="sticker-btn" data-sticker="❄️">❄️</button>
+      </div>
+
+      <!-- 名前＆コメント入力＆チャット送信ボタン -->
+      <div class="input-row">
+        <input type="text" id="name" placeholder="名前" />
+        <input type="text" id="text" placeholder="コメントを入力" />
+        <button type="button" id="send">送信</button>
+      </div>
+      <p class="chat-hint">※「送信」を押すとコメントだけ投稿できます（ツリーをタップすると飾り＋コメントになります）</p>
+    </section>
+
+    <!-- 履歴一覧 -->
+    <div class="history-header">
+      <span>飾り付け・コメント履歴</span>
+      <span id="historyCount">0件</span>
+    </div>
+    <ul id="output"></ul>
+  </main>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="./js/time.js"></script>
+  <script src="./js/config.js"></script>
+  <script type="module" src="./js/chat.js"></script>
+
+</body>
+
+</html>

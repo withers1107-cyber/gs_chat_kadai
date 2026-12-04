@@ -1,0 +1,396 @@
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: radial-gradient(circle at top, #1b2d4f, #080c14);
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 16px 16px 8px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #ffd700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+header .subtitle {
+  font-size: 0.8rem;
+  color: #cbd5e0;
+  margin: 6px 0 0;
+}
+
+main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+}
+
+/* クリスマスツリーエリア */
+.tree-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border: 2px dashed rgba(255, 215, 0, 0.35);
+  border-radius: 16px;
+  margin-bottom: 14px;
+  cursor: crosshair;
+  overflow: hidden;
+  user-select: none;
+}
+
+.tree-part {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #1b5e20;
+  pointer-events: none;
+}
+
+.tree-top {
+  top: 25px;
+  border-left-width: 65px;
+  border-right-width: 65px;
+  border-bottom-width: 85px;
+  border-bottom-color: #2e7d32;
+}
+
+.tree-mid {
+  top: 80px;
+  border-left-width: 95px;
+  border-right-width: 95px;
+  border-bottom-width: 110px;
+  border-bottom-color: #256b29;
+}
+
+.tree-bot {
+  top: 145px;
+  border-left-width: 125px;
+  border-right-width: 125px;
+  border-bottom-width: 135px;
+  border-bottom-color: #1b5e20;
+}
+
+.tree-trunk {
+  position: absolute;
+  left: 50%;
+  top: 280px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 45px;
+  background: #5d4037;
+  border-radius: 0 0 6px 6px;
+  pointer-events: none;
+}
+
+.tap-guide {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #ffd700;
+  pointer-events: none;
+  font-weight: bold;
+}
+
+/* ツリー上のオーナメント */
+.ornament-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10;
+}
+
+.ornament-item:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.ornament-img {
+  width: 64px;
+  height: 64px;
+}
+
+.ornament-sticker {
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+@keyframes popIn {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 操作パネル */
+.studio-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.25);
+  color: #cbd5e0;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #ffd700;
+  color: #1a202c;
+  border-color: #ffd700;
+}
+
+/* 手書きモードUI */
+.draw-panel {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+canvas#drawCanvas {
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.tools-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-label {
+  font-size: 0.8rem;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.color-palette {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.color-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-btn.active {
+  transform: scale(1.2);
+  box-shadow: 0 0 8px #ffd700;
+}
+
+.btn-clear {
+  background: #4a5568;
+  color: white;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* シール貼るモードUI */
+.sticker-panel {
+  display: none;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sticker-btn {
+  font-size: 1.5rem;
+  padding: 6px 0;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sticker-btn.selected {
+  border-color: #ffd700;
+  background: rgba(255, 215, 0, 0.3);
+}
+
+/* 入力欄 */
+.input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.input-row input {
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+}
+
+#name {
+  width: 85px;
+}
+
+#text {
+  flex: 1;
+}
+
+#send {
+  background: #3182ce;
+  color: white;
+  border: none;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#send:hover {
+  background: #2b6cb0;
+}
+
+.chat-hint {
+  font-size: 0.72rem;
+  color: #cbd5e0;
+  margin: 6px 0 0;
+}
+
+/* 履歴リスト */
+.history-header {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#output {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#output li {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-left: 3px solid #ffd700;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#output li.chat-only {
+  border-left-color: #63b3ed;
+}
+
+.log-thumb {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.log-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+
+.log-user {
+  font-weight: bold;
+  color: #fff;
+}
+
+.log-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-date {
+  color: #a0aec0;
+  font-size: 0.75rem;
+}
+
+.btn-delete {
+  background: rgba(229, 62, 62, 0.25);
+  color: #feb2b2;
+  border: 1px solid rgba(229, 62, 62, 0.5);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #e53e3e;
+  color: #fff;
+}
+
+.log-action {
+  font-size: 0.78rem;
+  color: #fbd38d;
+  margin-bottom: 4px;
+}
+
+.log-comment {
+  color: #edf2f7;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
