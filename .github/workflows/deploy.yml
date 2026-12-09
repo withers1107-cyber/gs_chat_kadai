@@ -22,7 +22,7 @@ jobs:
       - name: Generate config.js
         run: |
           mkdir -p js
-          printf 'export const firebaseConfig = {\n  apiKey: "%s",\n  authDomain: "%s",\n  projectId: "%s",\n  storageBucket: "%s",\n  messagingSenderId: "%s",\n  appId: "%s"\n};\n' \
+          printf 'window.firebaseConfig = {\n  apiKey: "%s",\n  authDomain: "%s",\n  projectId: "%s",\n  storageBucket: "%s",\n  messagingSenderId: "%s",\n  appId: "%s"\n};\n' \
             "${{ secrets.FIREBASE_API_KEY }}" \
             "${{ secrets.FIREBASE_AUTH_DOMAIN }}" \
             "${{ secrets.FIREBASE_PROJECT_ID }}" \
